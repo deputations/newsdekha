@@ -6,7 +6,7 @@ header{border-color:color-mix(in srgb,currentColor 24%,transparent);padding:clam
 .share{border:1px solid color-mix(in srgb,currentColor 40%,transparent);height:42px;min-width:42px;padding:0 18px;gap:9px;border-radius:2em;font-size:15px}
 .share svg{width:16px;height:16px}
 .share:hover{background:var(--front);color:color-mix(in srgb,#fff,var(--ink) var(--contrast,0%))}
-.brand img{mix-blend-mode:normal;border-radius:5px}
+.brand img{filter:drop-shadow(0 0 1px rgb(255 232 186 / var(--rim,0))) drop-shadow(0 0 3px rgb(255 239 202 / calc(var(--rim,0) * .28)))}
 .languages span{background:currentColor;opacity:.35}
 .languages button[aria-pressed=true],.languages button:hover,.status,em{color:var(--accent)}
 .languages button[aria-pressed=true]:after,.status:after,.status:before{background:var(--accent)}
@@ -27,6 +27,7 @@ footer{position:relative;isolation:isolate;height:clamp(245px,min(33.3333vw,54sv
 .scene{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;height:100%;pointer-events:none;mask-image:linear-gradient(transparent,#000 20%)}
 .scene img,.scene canvas{position:absolute;inset:0;width:100%;height:100%}
 .scene img{object-fit:fill}
+.scene #street{top:auto;height:23.34254144%}
 #controls{position:absolute;right:clamp(16px,3vw,60px);bottom:clamp(16px,3svh,40px);color:#fff9ec;background:#0c213beb;border:1px solid #fff6db88;border-radius:50px;box-shadow:0 2px 12px #09142744;overflow:hidden}
 #controls button{height:44px;min-width:44px;gap:9px;font-size:14px}
 #controls button:hover{background:#314765}

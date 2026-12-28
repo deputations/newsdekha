@@ -25,7 +25,7 @@
 body,h1,p{margin:0}body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;overflow-x:hidden}
 header{display:flex;justify-content:space-between;align-items:center;width:min(89%,1580px);margin:0 auto;border-bottom:1px solid #13283f47;padding:clamp(15px,2.7vh,32px) 0}
 .brand{display:flex;align-items:center;gap:.28em;font:600 clamp(27px,2.45vw,45px)/1 Fraunces,Georgia,serif;letter-spacing:-.055em}
-.brand img{width:2.14em;height:auto;mix-blend-mode:multiply;margin-left:-.1em}
+.brand img{width:2.14em;height:auto;margin-left:-.1em}
 button,a{cursor:pointer;color:inherit;font:inherit;text-decoration:none}button{padding:0;background:none;border:none}
 button:focus-visible,a:focus-visible{outline:3px solid var(--ember);outline-offset:4px}
 .languages{display:flex;align-items:center;gap:15px;font-size:15px}
@@ -50,12 +50,12 @@ dialog a:hover,dialog button:hover{color:#b83a00}
 dialog input{width:100%;padding:10px;background:white;color:var(--ink);font-size:16px;border:1px solid #10294344;border-radius:5px}
 :lang(hi) .status{letter-spacing:0;font-size:19px}
 </style>
-<link rel="stylesheet" href="launch.css?v=cycle1">
+<link rel="stylesheet" href="launch.css?v=avenue1">
 </head>
 <body class="intro">
 <canvas id="stars" aria-hidden="true"></canvas>
 <header>
- <div class="brand" lang="en"><img src="nd.webp" width="300" height="181" alt="">News Dekha</div>
+ <div class="brand" lang="en"><img src="nd-transparent.png" width="320" height="193" alt="">News Dekha</div>
  <div class="actions">
  <div class="languages" role="group" aria-label="Language"><button lang="en" aria-pressed="true">English</button><span></span><button lang="hi" aria-pressed="false">हिन्दी</button></div>
  <button class="share" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span id="shareLabel">Share</span></button>
@@ -76,8 +76,9 @@ dialog input{width:100%;padding:10px;background:white;color:var(--ink);font-size
 </main>
 <footer>
  <div class="scene" aria-hidden="true">
-  <img src="delhi.webp" width="2172" height="724" alt="" fetchpriority="high">
+  <img src="boulevard.webp" width="2172" height="724" alt="" fetchpriority="high">
   <canvas id="sky" width="2172" height="724"></canvas>
+  <canvas id="street" width="2172" height="169"></canvas>
   <canvas id="flight"></canvas>
  </div>
  <div id="controls" hidden>
@@ -123,6 +124,7 @@ $('#copy').onclick=async()=>{
  catch{$('#manual').hidden=false;$('#manual').select();$('#copyLabel').textContent=hindi?'लिंक चुनकर कॉपी करें':'Select and copy the link below'}
 };
 </script>
-<script src="sky.js?v=cycle1"></script>
+<script src="street.js?v=avenue1"></script>
+<script src="sky.js?v=avenue1"></script>
 </body>
 </html>

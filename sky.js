@@ -1,5 +1,5 @@
 /* News Dekha • the Delhi sky. All measurements in the printed panorama's
-   coordinate space. The city stays fixed while the light changes. */
+   coordinate space. The skyline and street share the daylight and playback clock. */
 (() => {
  const find=s=>document.querySelector(s);
  const picture=find('.scene img'), sky=find('#sky'), stars=find('#stars'), birds=find('#flight');
@@ -8,6 +8,8 @@
  const W=2172,H=724,pi=Math.PI, tau=2*pi;
  const media=matchMedia('(prefers-reduced-motion: reduce)');
  const motion=find('#motion');
+ const street=window.createStreet?.(find('#street'));
+ let streetTime=0;
  const clamp=x=>Math.max(0,Math.min(1,x)), ease=x=>x*x*(3-2*x);
  // Seconds within a single continuous orbit. Dawn and dusk use distinct
  // colour paths. The last few seconds lead into the next moonset.
@@ -91,9 +93,6 @@
    glow(lit,x,y,6*r,'#ff9721cc');glow(lit,x,y,2*r,'#ffe88a');
    dot(lit,x,y,.5*r,'#fff5b0');
   }
-  for(const [x,y] of [[1274,660],[1360,660],[968,644],[996,644],[734,659],[792,659],[1183,644],[1210,644]]){
-   glow(lit,x,y,20,'#ffbd54ac');dot(lit,x,y,3,'#ffe5a0');
-  }
   for(let n=0;n<57;n++){
    let x=1624+rand()*402,y=485+32*rand();
    if(x>1735&&x<1870)continue;
@@ -127,6 +126,7 @@
   const dusk=ramp(14,18.7,t)*(1-ramp(18.7,24.5,t));
   const style=document.body.style;
   style.setProperty('--sky-top',top);
+  style.setProperty('--rim',(ramp(.35,.95,d)*.9).toFixed(3));
   style.setProperty('--horizon',horizon);
   style.setProperty('--contrast',d>.59?'100%':'0%');
   // Near twilight use higher-contrast ink until the sky has settled.
@@ -228,9 +228,14 @@
   if(!ready||document.hidden)return;
   if(last&&now-last<32){frame=requestAnimationFrame(tick);return}
   const dt=last?Math.round(now)-Math.round(last):0;last=now;
-  if(!stopped)t=(Math.round(t*1000)+dt)%(period*1000)/1000;
+  if(!stopped){
+   t=(Math.round(t*1000)+dt)%(period*1000)/1000;
+   // Do not wrap ongoing trips when the sky reaches the next dawn.
+   streetTime+=dt/1000;
+  }
   light();
   if(phase>.38||lastStars){nightSky();lastStars=phase>.38}
+  street?.(streetTime,ramp(.38,.97,phase));
   flight();
   if(!stopped)frame=requestAnimationFrame(tick);
  }
