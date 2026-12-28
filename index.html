@@ -54,6 +54,7 @@ dialog input{width:100%;padding:10px;background:white;color:var(--ink);font-size
 </head>
 <body class="intro">
 <canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="lights" aria-hidden="true" hidden></canvas>
 <header>
  <div class="brand" lang="en"><img src="nd-transparent.png" width="320" height="193" alt="">News Dekha</div>
  <div class="actions">
@@ -82,6 +83,7 @@ dialog input{width:100%;padding:10px;background:white;color:var(--ink);font-size
   <canvas id="flight"></canvas>
  </div>
  <div id="controls" hidden>
+  <button hidden id="show" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3q0 9 8 10-8 0-8 9 0-9-8-9 8-1 8-10Z"/><path d="M19 1v7M15.5 4.5h7M19 17v5m-2.5-2.5h5"/></svg><span>Sky show</span></button>
   <button id="motion" aria-label="Pause animation"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="pause" d="M8 5v14m8-14v14" stroke-width="3.5"/><path class="play" d="M6 4v16l13-8Z" fill="currentColor"/></svg></button>
  </div>
 </footer>
@@ -124,6 +126,7 @@ $('#copy').onclick=async()=>{
  catch{$('#manual').hidden=false;$('#manual').select();$('#copyLabel').textContent=hindi?'लिंक चुनकर कॉपी करें':'Select and copy the link below'}
 };
 </script>
+<script src="show.js?v=avenue1"></script>
 <script src="street.js?v=avenue1"></script>
 <script src="sky.js?v=avenue1"></script>
 </body>

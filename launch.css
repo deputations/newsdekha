@@ -73,3 +73,18 @@ footer{position:relative;isolation:isolate;height:clamp(245px,min(33.3333vw,54sv
  .join:hover .arrow{transform:translate(2px,-2px)}
  @keyframes rise{from{transform:translateY(12px);opacity:0}}
 }
+
+#lights{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen}
+header{position:relative;z-index:2}
+#controls{z-index:2}
+footer{isolation:auto}
+main>:is(.status,h1,.lede){opacity:var(--copy-opacity,1)}
+#controls #show[hidden]{display:none}
+#controls #show{min-width:117px;padding:0 14px;gap:8px;position:relative}
+#show:after{content:'';height:21px;position:absolute;right:0;border-right:1px solid #fff5}
+#show svg{color:#ffcc7c}
+#show[aria-pressed=true] svg{color:#9ce1ff}
+@media(max-width:575px){
+ #controls #show{min-width:96px;gap:6px;font-size:12px;padding:0 10px}
+ #controls{bottom:8px;right:8px}
+}

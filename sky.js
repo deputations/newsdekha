@@ -111,19 +111,22 @@
   ctx.globalAlpha=isMoon?.4:1;ctx.drawImage(disk.canvas,x-r,y-r,2*r,2*r);
   ctx.restore();
  }
+ let show=null,showMix=0,previousMix=0;
  function light(){
   // The city is static at midday and midnight. Leave the large canvas
   // untouched then, while the smaller moving elements continue to play.
   const key=t>=8&&t<=14?8:t>=24.5&&t<=28?24.5:t;
-  if(key===painted)return;
+  if(key===painted&&showMix===previousMix)return;
+  previousMix=showMix;
   painted=key;
   const ix=stops.findIndex(row=>row[0]>t);
   const a=stops[ix-1],b=stops[ix],k=ramp(a[0],b[0],t);
-  const top=rgb(a[1],b[1],k),horizon=rgb(a[2],b[2],k);
-  phase=mix(a[3],b[3],k);
+  const tint=i=>rgb(a[i].map((n,j)=>mix(n,b[i][j],k)),[5,15,39],showMix);
+  const top=tint(1),horizon=tint(2);
+  phase=mix(mix(a[3],b[3],k),1,showMix);
   const d=phase;
-  const dawn=ramp(0,3.6,t)*(1-ramp(3.6,8,t));
-  const dusk=ramp(14,18.7,t)*(1-ramp(18.7,24.5,t));
+  const dawn=(1-showMix)*ramp(0,3.6,t)*(1-ramp(3.6,8,t));
+  const dusk=(1-showMix)*ramp(14,18.7,t)*(1-ramp(18.7,24.5,t));
   const style=document.body.style;
   style.setProperty('--sky-top',top);
   style.setProperty('--rim',(ramp(.35,.95,d)*.9).toFixed(3));
@@ -140,8 +143,8 @@
    c.globalAlpha=d;c.fillStyle=bg;c.fillRect(0,0,W,H);c.globalAlpha=1;
   }
   // Both disks pass completely behind the horizon before disappearing.
-  const solar=ramp(1.2,8,t)*(1-ramp(14,20.5,t));
-  const lunar=t<8?1-ramp(-2,2.75,t):ramp(19.75,24.5,t)*(1-ramp(28,32.75,t));
+  const solar=(1-showMix)*ramp(1.2,8,t)*(1-ramp(14,20.5,t));
+  const lunar=mix(t<8?1-ramp(-2,2.75,t):ramp(19.75,24.5,t)*(1-ramp(28,32.75,t)),1,showMix);
   if(solar>0)sun(c,1081,845-390*solar,211,false);
   if(lunar>0)sun(c,1081,776-435*lunar,103,true);
   if(d<1)c.drawImage(city.canvas,0,0);
@@ -233,6 +236,7 @@
    // Do not wrap ongoing trips when the sky reaches the next dawn.
    streetTime+=dt/1000;
   }
+  showMix=show?.update(t,stopped?0:dt/1000,media.matches) || 0;
   light();
   if(phase>.38||lastStars){nightSky();lastStars=phase>.38}
   street?.(streetTime,ramp(.38,.97,phase));
@@ -253,7 +257,7 @@
  };
  media.addEventListener('change',e=>{
   stopped=e.matches;
-  if(stopped)t=10;
+  if(stopped){t=10;show?.cancel()}
   last=0;labels();wake();
  });
  document.addEventListener('languagechange',labels);
@@ -266,6 +270,13 @@
  function init(){
   if(ready||!picture.naturalWidth)return;
   prepare();ready=true;labels();
+  if(window.createSkyShow){
+   show=window.createSkyShow(find('#lights'),play=>{
+    if(play)stopped=false;
+    last=0;painted=-1;labels();wake();
+   });
+   find('#show').hidden=false;
+  }
   birds.width=W;birds.height=H;
   find('#controls').hidden=false;
   new ResizeObserver(resize).observe(document.body);resize();
