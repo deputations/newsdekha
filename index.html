@@ -50,7 +50,7 @@ dialog a:hover,dialog button:hover{color:#b83a00}
 dialog input{width:100%;padding:10px;background:white;color:var(--ink);font-size:16px;border:1px solid #10294344;border-radius:5px}
 :lang(hi) .status{letter-spacing:0;font-size:19px}
 </style>
-<link rel="stylesheet" href="launch.css">
+<link rel="stylesheet" href="launch.css?v=cycle1">
 </head>
 <body class="intro">
 <canvas id="stars" aria-hidden="true"></canvas>
@@ -81,7 +81,6 @@ dialog input{width:100%;padding:10px;background:white;color:var(--ink);font-size
   <canvas id="flight"></canvas>
  </div>
  <div id="controls" hidden>
-  <button id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 14a9.5 9.5 0 0 1-11-11 9.5 9.5 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg><span>Night view</span></button>
   <button id="motion" aria-label="Pause animation"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="pause" d="M8 5v14m8-14v14" stroke-width="3.5"/><path class="play" d="M6 4v16l13-8Z" fill="currentColor"/></svg></button>
  </div>
 </footer>
@@ -124,7 +123,6 @@ $('#copy').onclick=async()=>{
  catch{$('#manual').hidden=false;$('#manual').select();$('#copyLabel').textContent=hindi?'लिंक चुनकर कॉपी करें':'Select and copy the link below'}
 };
 </script>
-<script src="sky.js"></script>
+<script src="sky.js?v=cycle1"></script>
 </body>
 </html>
-

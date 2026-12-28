@@ -1,4 +1,4 @@
-body{--dusk:0;--light:calc(var(--dusk) * 100%);--front:color-mix(in srgb,var(--ink),#fff3db var(--contrast,0%));--accent:color-mix(in srgb,#c43a03,#ffab70 var(--contrast,0%));color:var(--front);background:color-mix(in srgb,var(--paper),#081833 var(--light));position:relative;isolation:isolate}
+body{--front:color-mix(in srgb,color-mix(in srgb,var(--ink),#000c1d var(--twilight,0%)),#fff7e8 var(--contrast,0%));--accent:color-mix(in srgb,color-mix(in srgb,#c43a03,#611a04 var(--twilight,0%)),color-mix(in srgb,#ffab70,#fff1bd var(--twilight,0%)) var(--contrast,0%));color:var(--front);background:var(--sky-top,var(--paper));background-image:linear-gradient(180deg,transparent 45%,var(--horizon,transparent) 73%);position:relative;isolation:isolate}
 #stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 header{border-color:color-mix(in srgb,currentColor 24%,transparent);padding:clamp(12px,2.1svh,28px) 0}
 .actions,.share,.links,.join,#controls:not([hidden]),#controls button{display:flex;align-items:center;justify-content:center}
@@ -12,7 +12,7 @@ header{border-color:color-mix(in srgb,currentColor 24%,transparent);padding:clam
 .languages button[aria-pressed=true]:after,.status:after,.status:before{background:var(--accent)}
 main{padding-top:clamp(22px,4.5svh,74px)}
 h1{font-size:min(8.6vw,13svh,160px);margin:clamp(11px,2svh,28px) 0 clamp(14px,2.4svh,32px)}
-.lede{color:color-mix(in srgb,#364858,#e6decc var(--contrast,0%));line-height:1.4}
+.lede{color:color-mix(in srgb,color-mix(in srgb,#364858,#e6decc var(--contrast,0%)),var(--front) var(--twilight,0%));line-height:1.4}
 .channels{margin-top:clamp(20px,3.5svh,48px)}
 #invite{font-size:clamp(14px,1.08vw,18px);margin-bottom:12px}
 :lang(hi) #invite{font-size:17px}
@@ -31,12 +31,9 @@ footer{position:relative;isolation:isolate;height:clamp(245px,min(33.3333vw,54sv
 #controls button{height:44px;min-width:44px;gap:9px;font-size:14px}
 #controls button:hover{background:#314765}
 #controls button:focus-visible{outline-offset:-4px;border-radius:24px}
-#theme{padding:0 13px 0 16px}
-#motion{position:relative}
-#motion:before{content:'';position:absolute;top:11px;bottom:11px;left:0;border-left:1px solid #fff5}
+#motion{border-radius:50%}
 #controls svg{width:17px;height:17px}
-#theme svg{color:#ffbd6e}
-#theme:not(.night) .sun,#theme.night .moon,#motion:not(.stopped) .play,#motion.stopped .pause{display:none}
+#motion:not(.stopped) .play,#motion.stopped .pause{display:none}
 @media(min-aspect-ratio:2/1) and (min-width:851px){
  footer{height:26vw;margin-top:max(-6vw,-12svh)}
  .scene{height:33.3333vw;bottom:-1vw}
@@ -63,8 +60,6 @@ footer{position:relative;isolation:isolate;height:clamp(245px,min(33.3333vw,54sv
  footer{height:clamp(224px,37.5svh,380px);margin-top:-4svh}
  .scene{width:clamp(672px,112.5svh,1140px)}
  #controls{right:10px;bottom:10px}
- #controls button{font-size:12px;gap:6px}
- #theme{padding:0 10px 0 13px}
 }
 @media(max-width:370px){.languages{gap:6px;font-size:13px}.actions{gap:9px}.brand{font-size:19px}.join{font-size:16px}.languages button[lang=hi]{font-size:15px}}
 @media(prefers-reduced-motion:no-preference){
