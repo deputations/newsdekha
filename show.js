@@ -1,6 +1,6 @@
 /* News Dekha • Light choreography. Perspective is calculated in CSS
    pixels. Each particle has a position, light radius, RGB and intensity. */
-window.createSkyShow=function(canvas,requestPlay){
+window.createSkyShow=function(canvas,requestPlay,period){
  'use strict';
  const button=document.querySelector('#show'),label=button.querySelector('span');
  const logo=document.querySelector('.brand img');
@@ -11,7 +11,7 @@ window.createSkyShow=function(canvas,requestPlay){
  function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
  const ice=[.47,.8,1],white=[1,.96,.84],gold=[1,.61,.22],orange=[1,.35,.055],green=[.09,1,.49],blue=[.1,.45,1];
  const stride=7,buffer=new Float32Array(stride*14400);
- let count=0,width,height,cx,cy,scale,ratio,active=false,played=false,elapsed=0,duration=12,formation;
+ let count=0,width,height,cx,cy,scale,ratio,active=false,elapsed=0,duration=12,formation;
  let particles=[],wheel=[];
  function dot(x,y,r,col,a){
   if(a<.005||count>=buffer.length||x<-35||x>width+35||y<0||y>height+30)return;
@@ -212,10 +212,36 @@ window.createSkyShow=function(canvas,requestPlay){
   }
   render();
  }
+ // Use the same clock as the sun. Crossing the cue consumes this night's
+ // slot even when a visitor is already watching a manual presentation.
+ const cue=21.5;
+ const prompt=document.querySelector('#next-show');
+ const countdown=prompt.querySelector('#countdown');
+ const action=prompt.querySelector('.prompt-action');
+ let lastTime=null,remaining=0,paused=false,reduced=false,previousText='';
+ function refreshPrompt(){
+  const hi=document.documentElement.lang==='hi';
+  let text,cta;
+  if(active){
+   text=paused?(hi?'स्काई शो रुका है':'Sky show paused'):(hi?'स्काई शो चल रहा है':'Sky show playing');
+   cta=paused?(hi?'जारी रखें':'Resume'):(hi?'बंद करें':'End show');
+  }else{
+   text=paused||reduced?(hi?'रात का स्काई शो':'Night sky show')
+    :(hi?'स्काई शो '+remaining+' सेकंड में':'Night sky show in '+remaining+'s');
+   cta=hi?'अभी देखें':'Play now';
+  }
+  if(previousText!==text+cta){
+   countdown.textContent=text;
+   action.textContent=cta;
+   previousText=text+cta;
+  }
+  if(prompt.hidden!==button.hidden)prompt.hidden=button.hidden;
+ }
  function labels(){
   const hindi=document.documentElement.lang==='hi';
-  label.textContent=active?(hindi?'बंद करें':'End show'):(hindi?'आकाश शो':'Sky show');
+  label.textContent=active?(hindi?'बंद करें':'End show'):(hindi?'स्काई शो':'Sky show');
   button.setAttribute('aria-pressed',String(active));
+  refreshPrompt();
  }
  function stop(){
   active=false;canvas.hidden=true;
@@ -224,12 +250,16 @@ window.createSkyShow=function(canvas,requestPlay){
  }
  function start(manual){
   // A missing or cross-origin logo must not interrupt the street or the sky.
-  try{if(!formation)formation=targets()}catch{button.hidden=true;return}
+  try{if(!formation)formation=targets()}catch{button.hidden=prompt.hidden=true;return}
   if(!formation)return;
   if(!render)setup();
-  active=true;played=true;elapsed=0;duration=manual?13.5:9.4;
+  active=true;elapsed=0;duration=manual?13.5:9.4;
   canvas.hidden=false;measure();labels();
  }
+ prompt.onclick=()=>{
+  if(active&&paused)requestPlay(true);
+  else button.click();
+ };
  button.onclick=()=>{
   if(active){stop();requestPlay(false)}
   else {start(true);requestPlay(true)}
@@ -238,15 +268,26 @@ window.createSkyShow=function(canvas,requestPlay){
  document.addEventListener('languagechange',labels);
  labels();
  return {
-  update(t,dt,reduce){
-   if(!played&&!reduce&&t>=21.5&&t<22.5)start(false);
+  update(t,dt,reduce,isPaused=false){
+   paused=isPaused;reduced=reduce;
+   const crossed=lastTime!==null && (lastTime<=t
+    ? lastTime<cue && t>=cue
+    : lastTime<cue || t>=cue);
+   lastTime=t;
+   const until=Math.round((cue-t+period)*1000)%(period*1000);
+   remaining=Math.ceil((until||period*1000)/1000);
+   if(crossed&&!active&&!paused&&!reduced&&!button.hidden){
+    start(false);
+    dt=0;
+   }
+   refreshPrompt();
    if(!active)return 0;
    elapsed+=dt;
    const s=elapsed*12/duration;
    if(s>=12){stop();return 0}
    const amount=ease(0,1.2,s)*(1-ease(10.6,12,s));
    document.body.style.setProperty('--copy-opacity',String(1-ease(.18,.91,s)+ease(10.96,11.94,s)));
-   try{lights(s)}catch{stop();button.hidden=true;return 0}
+   try{lights(s)}catch{stop();button.hidden=prompt.hidden=true;return 0}
    return amount;
   },
   cancel:stop

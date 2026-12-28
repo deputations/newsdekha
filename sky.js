@@ -236,7 +236,7 @@
    // Do not wrap ongoing trips when the sky reaches the next dawn.
    streetTime+=dt/1000;
   }
-  showMix=show?.update(t,stopped?0:dt/1000,media.matches) || 0;
+  showMix=show?.update(t,stopped?0:dt/1000,media.matches,stopped) || 0;
   light();
   if(phase>.38||lastStars){nightSky();lastStars=phase>.38}
   street?.(streetTime,ramp(.38,.97,phase));
@@ -274,7 +274,7 @@
    show=window.createSkyShow(find('#lights'),play=>{
     if(play)stopped=false;
     last=0;painted=-1;labels();wake();
-   });
+   },period);
    find('#show').hidden=false;
   }
   birds.width=W;birds.height=H;
