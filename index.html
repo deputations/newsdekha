@@ -40,11 +40,7 @@ main{display:flex;flex-direction:column;align-items:center;justify-content:cente
 h1{font:600 min(8.55vw,14vh,154px)/1.07 Fraunces,Georgia,serif;word-spacing:.037em;letter-spacing:-.055em;margin:clamp(18px,2.8vh,40px) 0 clamp(15px,2.5vh,38px)}
 em{color:var(--ember);font-weight:500;letter-spacing:-.052em;white-space:nowrap}
 .lede{font-size:clamp(17px,1.52vw,26px);line-height:1.5;letter-spacing:-.018em;color:#364858;text-wrap:balance;max-width:32em}
-.share{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:clamp(22px,3.7vh,48px);padding:0 27px;height:clamp(50px,6.1vh,62px);border-radius:40px;background:var(--ink);color:white;font-size:16px;transition:transform .2s,background .2s}
-.share:hover{transform:translateY(-3px);background:#b63b00}
 svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.scene{position:relative;overflow:hidden;height:clamp(245px,min(33.33vw,55svh),1100px);margin-top:max(-8vw,-13vh);pointer-events:none;mask-image:linear-gradient(transparent,#000 20%)}
-.scene img{display:block;position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;height:100%;object-fit:cover;object-position:center 70%;min-width:735px}
 dialog{color:var(--ink);border:1px solid #10294322;border-radius:20px;padding:26px;background:var(--paper);width:min(400px,92vw);box-shadow:0 18px 70px #11213433}
 dialog::backdrop{background:#071e36a6}
 dialog h2{padding-right:22px;font:600 28px Fraunces,Georgia,serif;letter-spacing:-.04em;margin:0 0 20px}
@@ -53,35 +49,42 @@ dialog #close{position:absolute;right:12px;top:14px;height:44px;width:44px}
 dialog a:hover,dialog button:hover{color:#b83a00}
 dialog input{width:100%;padding:10px;background:white;color:var(--ink);font-size:16px;border:1px solid #10294344;border-radius:5px}
 :lang(hi) .status{letter-spacing:0;font-size:19px}
-@media(max-width:850px),(max-aspect-ratio:1/1){
- h1{font-size:clamp(52px,12.5vw,108px);line-height:1.02}em{display:block}
- main{padding-top:36px}.scene{height:clamp(225px,38svh,490px);margin-top:-4vh}.scene img{width:auto;min-width:100%;object-fit:cover}
- .lede{max-width:26em;padding:0 10px}.languages{gap:10px}
-}
-@media(max-width:550px){
- header{width:90%;padding:14px 0}.brand{font-size:24px}.languages{font-size:14px}
- main{padding:42px 10px 18px}h1{font-size:14.3vw;margin:25px 0 19px;line-height:1.07}
- .lede{max-width:22em;font-size:17px}.share{margin-top:27px;font-size:15px}
- .scene{margin-top:-3vh;height:clamp(235px,41svh,410px)}
-}
-@media(prefers-reduced-motion:no-preference){
- main>*{animation:rise .75s cubic-bezier(.2,.65,.2,1) backwards}h1{animation-delay:.09s}.lede{animation-delay:.16s}.share{animation-delay:.22s}
- @keyframes rise{from{transform:translateY(15px);opacity:0}}
-}
 </style>
+<link rel="stylesheet" href="launch.css">
 </head>
-<body>
+<body class="intro">
+<canvas id="stars" aria-hidden="true"></canvas>
 <header>
  <div class="brand" lang="en"><img src="nd.webp" width="300" height="181" alt="">News Dekha</div>
+ <div class="actions">
  <div class="languages" role="group" aria-label="Language"><button lang="en" aria-pressed="true">English</button><span></span><button lang="hi" aria-pressed="false">हिन्दी</button></div>
+ <button class="share" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span id="shareLabel">Share</span></button>
+ </div>
 </header>
 <main>
  <p class="status" id="status">Coming soon</p>
  <h1 lang="en">See the <em>Bigger Picture</em></h1>
- <p class="lede" id="lede">India’s biggest stories, explained in pictures.<br> See what changed and why it matters.</p>
- <button class="share" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span id="shareLabel">Share News Dekha</span></button>
+ <p class="lede" id="lede">India’s biggest stories, explained in pictures.</p>
+
+ <section class="channels" aria-labelledby="invite">
+  <p id="invite">Join us on WhatsApp</p>
+  <div class="links">
+   <a class="join" rel="noopener noreferrer" target="_blank" href="https://whatsapp.com/channel/0029VbEOGXE9WtC8gjoDwl1i"><svg viewBox="0 0 32 32" class="whatsapp" aria-hidden="true"><path stroke-width="2.2" d="M3.3 28.7 5 22.3A13 13 0 1 1 10 27Z"/><path stroke="none" fill="currentColor" d="M10 8.6c-.5.1-2 1.5-2 3.6 0 3.3 4.4 9.3 10.2 11.1 2.1.6 4.6-.4 5.1-1.9.2-.6.4-1.8.1-2-.5-.4-3.6-2-4-1.9-.4.1-1.2 1.7-1.7 1.9-.7.2-4-1.9-5.5-4.6-.3-.5 1.6-1.7 1.4-2.4l-1.4-3.5c-.2-.5-1.8-.5-2.2-.3Z"/></svg><span lang="en">News Dekha</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+   <a class="join" rel="noopener noreferrer" target="_blank" href="https://whatsapp.com/channel/0029Vb9naYrFcovzABc6TF1W"><svg viewBox="0 0 32 32" class="whatsapp" aria-hidden="true"><path stroke-width="2.2" d="M3.3 28.7 5 22.3A13 13 0 1 1 10 27Z"/><path stroke="none" fill="currentColor" d="M10 8.6c-.5.1-2 1.5-2 3.6 0 3.3 4.4 9.3 10.2 11.1 2.1.6 4.6-.4 5.1-1.9.2-.6.4-1.8.1-2-.5-.4-3.6-2-4-1.9-.4.1-1.2 1.7-1.7 1.9-.7.2-4-1.9-5.5-4.6-.3-.5 1.6-1.7 1.4-2.4l-1.4-3.5c-.2-.5-1.8-.5-2.2-.3Z"/></svg><span lang="en">Sarkari News Dekha</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+ </section>
 </main>
-<div class="scene"><img src="delhi.webp" width="2172" height="724" alt="" fetchpriority="high"></div>
+<footer>
+ <div class="scene" aria-hidden="true">
+  <img src="delhi.webp" width="2172" height="724" alt="" fetchpriority="high">
+  <canvas id="sky" width="2172" height="724"></canvas>
+  <canvas id="flight"></canvas>
+ </div>
+ <div id="controls" hidden>
+  <button id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 14a9.5 9.5 0 0 1-11-11 9.5 9.5 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg><span>Night view</span></button>
+  <button id="motion" aria-label="Pause animation"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="pause" d="M8 5v14m8-14v14" stroke-width="3.5"/><path class="play" d="M6 4v16l13-8Z" fill="currentColor"/></svg></button>
+ </div>
+</footer>
 <dialog aria-labelledby="heading">
  <button id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
  <h2 id="heading">Share News Dekha</h2>
@@ -92,6 +95,7 @@ dialog input{width:100%;padding:10px;background:white;color:var(--ink);font-size
 <script>
 const $=s=>document.querySelector(s), modal=$('dialog'), site=$('#manual').value;
 let hindi=false;
+setTimeout(()=>document.body.classList.remove('intro'),1000);
 function resetCopy(){
  $('#copyLabel').textContent=hindi?'लिंक कॉपी करें':'Copy link';
  $('#manual').hidden=true;
@@ -101,8 +105,11 @@ for(const button of document.querySelectorAll('.languages button'))button.onclic
  document.documentElement.lang=button.lang;
  for(const option of document.querySelectorAll('.languages button'))option.setAttribute('aria-pressed',String(option===button));
  $('#status').textContent=hindi?'जल्द आ रहा है':'Coming soon';
- $('#lede').innerHTML=hindi?'देश की बड़ी खबरें, तस्वीरों में।<br> जानिए क्या बदला और क्यों ज़रूरी है।':'India’s biggest stories, explained in pictures.<br> See what changed and why it matters.';
- $('#shareLabel').textContent=$('#heading').textContent=hindi?'News Dekha शेयर करें':'Share News Dekha';
+ $('#lede').innerHTML=hindi?'देश की बड़ी खबरें, तस्वीरों में।':'India’s biggest stories, explained in pictures.';
+ $('#shareLabel').textContent=hindi?'शेयर करें':'Share';
+ $('#invite').textContent=hindi?'WhatsApp पर हमसे जुड़ें':'Join us on WhatsApp';
+ document.dispatchEvent(new Event('languagechange'));
+ $('#heading').textContent=hindi?'News Dekha शेयर करें':'Share News Dekha';
  $('#close').setAttribute('aria-label',hindi?'बंद करें':'Close');
 };
 $('.share').onclick=()=>{
@@ -117,6 +124,7 @@ $('#copy').onclick=async()=>{
  catch{$('#manual').hidden=false;$('#manual').select();$('#copyLabel').textContent=hindi?'लिंक चुनकर कॉपी करें':'Select and copy the link below'}
 };
 </script>
+<script src="sky.js"></script>
 </body>
 </html>
 

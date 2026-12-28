@@ -1,0 +1,79 @@
+body{--dusk:0;--light:calc(var(--dusk) * 100%);--front:color-mix(in srgb,var(--ink),#fff3db var(--contrast,0%));--accent:color-mix(in srgb,#c43a03,#ffab70 var(--contrast,0%));color:var(--front);background:color-mix(in srgb,var(--paper),#081833 var(--light));position:relative;isolation:isolate}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+header{border-color:color-mix(in srgb,currentColor 24%,transparent);padding:clamp(12px,2.1svh,28px) 0}
+.actions,.share,.links,.join,#controls:not([hidden]),#controls button{display:flex;align-items:center;justify-content:center}
+.actions{gap:clamp(18px,2.5vw,40px)}
+.share{border:1px solid color-mix(in srgb,currentColor 40%,transparent);height:42px;min-width:42px;padding:0 18px;gap:9px;border-radius:2em;font-size:15px}
+.share svg{width:16px;height:16px}
+.share:hover{background:var(--front);color:color-mix(in srgb,#fff,var(--ink) var(--contrast,0%))}
+.brand img{mix-blend-mode:normal;border-radius:5px}
+.languages span{background:currentColor;opacity:.35}
+.languages button[aria-pressed=true],.languages button:hover,.status,em{color:var(--accent)}
+.languages button[aria-pressed=true]:after,.status:after,.status:before{background:var(--accent)}
+main{padding-top:clamp(22px,4.5svh,74px)}
+h1{font-size:min(8.6vw,13svh,160px);margin:clamp(11px,2svh,28px) 0 clamp(14px,2.4svh,32px)}
+.lede{color:color-mix(in srgb,#364858,#e6decc var(--contrast,0%));line-height:1.4}
+.channels{margin-top:clamp(20px,3.5svh,48px)}
+#invite{font-size:clamp(14px,1.08vw,18px);margin-bottom:12px}
+:lang(hi) #invite{font-size:17px}
+.links{gap:14px}
+.join{position:relative;gap:12px;padding:0 clamp(19px,1.8vw,38px);height:clamp(53px,6.9svh,70px);border-radius:50px;color:white;background:#102943;box-shadow:inset 0 0 0 1px #ffffff30,0 5px 10px #11294412;font-size:clamp(16px,1.25vw,23px);line-height:1.2;letter-spacing:-.015em;overflow:hidden}
+.join+.join{background:#c64108}
+.join .whatsapp{width:1.5em;height:1.5em}
+.join .arrow{margin-left:.3em;width:1em;height:1em}
+.join:hover,.join:focus-visible{background:#086349;box-shadow:0 6px 14px #0c322426}
+.join:active{scale:.97}
+footer{position:relative;isolation:isolate;height:clamp(245px,min(33.3333vw,54svh),1100px);margin-top:max(-8vw,-13svh);overflow:hidden}
+.scene{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;height:100%;pointer-events:none;mask-image:linear-gradient(transparent,#000 20%)}
+.scene img,.scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.scene img{object-fit:fill}
+#controls{position:absolute;right:clamp(16px,3vw,60px);bottom:clamp(16px,3svh,40px);color:#fff9ec;background:#0c213beb;border:1px solid #fff6db88;border-radius:50px;box-shadow:0 2px 12px #09142744;overflow:hidden}
+#controls button{height:44px;min-width:44px;gap:9px;font-size:14px}
+#controls button:hover{background:#314765}
+#controls button:focus-visible{outline-offset:-4px;border-radius:24px}
+#theme{padding:0 13px 0 16px}
+#motion{position:relative}
+#motion:before{content:'';position:absolute;top:11px;bottom:11px;left:0;border-left:1px solid #fff5}
+#controls svg{width:17px;height:17px}
+#theme svg{color:#ffbd6e}
+#theme:not(.night) .sun,#theme.night .moon,#motion:not(.stopped) .play,#motion.stopped .pause{display:none}
+@media(min-aspect-ratio:2/1) and (min-width:851px){
+ footer{height:26vw;margin-top:max(-6vw,-12svh)}
+ .scene{height:33.3333vw;bottom:-1vw}
+}
+@media(max-width:850px),(max-aspect-ratio:1/1){
+ .languages{gap:10px}
+ h1{font-size:clamp(50px,13.1vw,102px);line-height:1.03;margin:20px 0 16px}
+ em{display:block}
+ main{padding-top:clamp(30px,5svh,60px)}
+ footer{height:clamp(225px,39svh,490px);margin-top:-6svh}
+ .scene{width:max(100%,clamp(675px,117svh,1470px))}
+ .lede{max-width:26em;padding:0 8px}
+}
+@media(max-width:575px){
+ header{width:91%;padding:11px 0}.brand{font-size:clamp(19px,5.7vw,26px)}.languages{font-size:14px;gap:8px}.actions{gap:12px}
+ .share{padding:0;min-width:37px;height:37px}#shareLabel{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ main{padding:clamp(23px,4.35svh,54px) 12px 8px}
+ h1{font-size:14vw;line-height:1.06;margin:clamp(15px,2.2svh,25px) 0 17px}
+ .lede{font-size:clamp(16px,4.35vw,19px);max-width:20em;line-height:1.36}
+ .channels{margin-top:clamp(19px,3svh,32px);width:min(82vw,330px)}
+ .links{flex-direction:column;gap:10px}
+ .join{height:clamp(49px,6.35svh,60px);width:100%;justify-content:space-between;padding:0 21px;font-size:17px}
+ #invite{margin-bottom:10px;font-size:15px}
+ footer{height:clamp(224px,37.5svh,380px);margin-top:-4svh}
+ .scene{width:clamp(672px,112.5svh,1140px)}
+ #controls{right:10px;bottom:10px}
+ #controls button{font-size:12px;gap:6px}
+ #theme{padding:0 10px 0 13px}
+}
+@media(max-width:370px){.languages{gap:6px;font-size:13px}.actions{gap:9px}.brand{font-size:19px}.join{font-size:16px}.languages button[lang=hi]{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){
+ body.intro:not(.paused) main>*{animation:rise .65s cubic-bezier(.2,.65,.2,1) backwards}
+ body.intro:not(.paused) main h1{animation-delay:.08s}
+ body.intro:not(.paused) main .lede{animation-delay:.14s}
+ body.intro:not(.paused) main .channels{animation-delay:.19s}
+ .join,.share,.arrow{transition:transform .25s,background .25s,box-shadow .25s}
+ .join:hover{transform:translateY(-3px)}
+ .join:hover .arrow{transform:translate(2px,-2px)}
+ @keyframes rise{from{transform:translateY(12px);opacity:0}}
+}
